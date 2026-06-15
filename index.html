@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="overlay">
+    <div id="menu">
+      <h1>Arena Shooter</h1>
+      <p class="subtitle">1v1 against the bot</p>
+      <div class="controls">
+        <h2>Controls</h2>
+        <ul>
+          <li><kbd>Mouse</kbd> Look around</li>
+          <li><kbd>Left click</kbd> Shoot</li>
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</li>
+          <li><kbd>↑</kbd><kbd>↓</kbd> Move forward / back</li>
+          <li><kbd>←</kbd><kbd>→</kbd> Turn left / right</li>
+          <li><kbd>Space</kbd> Shoot (alternate)</li>
+        </ul>
+      </div>
+      <button id="start-btn">Start Game</button>
+    </div>
+    <div id="game-over" class="hidden">
+      <h1 id="result-title">You Win!</h1>
+      <p id="result-message"></p>
+      <button id="restart-btn">Play Again</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-panel">
+      <span class="label">You</span>
+      <div class="health-bar">
+        <div id="player-health" class="health-fill player"></div>
+      </div>
+    </div>
+    <div class="hud-panel">
+      <span class="label">Bot</span>
+      <div class="health-bar">
+        <div id="enemy-health" class="health-fill enemy"></div>
+      </div>
+    </div>
+    <div id="crosshair">+</div>
+    <div id="hit-marker" class="hidden">✕</div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
